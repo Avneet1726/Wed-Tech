@@ -66,7 +66,6 @@ body{
     url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c9922a' stroke-opacity='0.07' stroke-width='0.5'%3E%3Ccircle cx='50' cy='50' r='40'/%3E%3Ccircle cx='50' cy='50' r='28'/%3E%3Ccircle cx='50' cy='50' r='16'/%3E%3Cline x1='10' y1='50' x2='90' y2='50'/%3E%3Cline x1='50' y1='10' x2='50' y2='90'/%3E%3Cline x1='22' y1='22' x2='78' y2='78'/%3E%3Cline x1='78' y1='22' x2='22' y2='78'/%3E%3C/g%3E%3C/svg%3E");
   background-size: auto, auto, 100px 100px;
 }
-
 .hero-frame{
   position:absolute;inset:22px;
   border:1px solid rgba(201,146,42,0.3);pointer-events:none;
@@ -75,7 +74,6 @@ body{
   position:absolute;inset:30px;
   border:1px solid rgba(201,146,42,0.15);pointer-events:none;
 }
-/* corner ticks */
 .hero-frame::before,.hero-frame::after,
 .hero-frame-inner::before,.hero-frame-inner::after{
   content:'';position:absolute;
@@ -88,7 +86,6 @@ body{
 .hero-frame-inner::after{bottom:-1px;left:-1px;border-width:0 0 3px 3px}
 
 .hero-content{position:relative;z-index:2;padding:40px 24px;max-width:660px;}
-
 .hero-diya{
   font-size:2.6rem;display:block;margin-bottom:8px;
   animation:glow 2.5s ease-in-out infinite alternate;
@@ -259,6 +256,22 @@ label.field-label{
   background:linear-gradient(135deg,var(--gold) 0%,var(--saffron) 100%);
   box-shadow:0 8px 24px rgba(201,146,42,0.4);transform:translateY(-2px);
 }
+.btn-rsvp:disabled{opacity:0.6;cursor:not-allowed;transform:none}
+
+/* ── Field error messages ── */
+.field-error {
+  display: block;
+  font-size: 0.72rem;
+  color: #c0392b;
+  margin-top: 5px;
+  min-height: 1em;
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+.form-input.invalid {
+  border-bottom-color: #c0392b !important;
+}
 
 /* DRESS CODE */
 .dresscode{
@@ -277,7 +290,6 @@ label.field-label{
   color:rgba(247,237,204,0.6);font-style:italic;
   font-size:0.95rem;margin-bottom:32px;position:relative;
 }
-/* DRESS CODE — per-event rows */
 .dc-events{display:flex;flex-direction:column;gap:14px;max-width:620px;margin:0 auto;position:relative}
 .dc-event-row{background:rgba(255,255,255,0.05);border-radius:10px;padding:14px 16px;border:1px solid rgba(255,255,255,0.07);text-align:left}
 .dc-event-label{
@@ -291,13 +303,12 @@ label.field-label{
   text-transform:uppercase;padding:4px 11px;border-radius:20px;
   border:1.5px solid;white-space:nowrap;
 }
-/* event checkbox expanded dress chips */
-.ev-dress-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;max-width:52%;opacity:0;transition:opacity 0.3s;pointer-events:none}
-.event-check-item input:checked + .ev-box .ev-dress-wrap{opacity:1;pointer-events:auto}
-.ev-dress-label{font-size:7.5px;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;color:#aaa}
-.ev-chips{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
-.ev-chip{font-size:0.62rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:3px 9px;border-radius:20px;border:1.5px solid;white-space:nowrap}
-.ev-avoid{font-size:0.6rem;font-style:italic;color:#999;text-align:right;line-height:1.3}
+.dc-avoid{
+  margin-top:10px;font-size:0.7rem;font-style:italic;
+  color:rgba(247,237,204,0.5);padding-left:4px;
+  border-left:2px solid rgba(201,146,42,0.3);
+}
+.dc-avoid strong{color:rgba(247,237,204,0.75);font-style:normal;}
 .avoid-note{
   margin-top:26px;display:inline-flex;align-items:center;gap:10px;
   background:rgba(255,255,255,0.05);
@@ -310,11 +321,6 @@ label.field-label{
 .venue-section{
   background:#fff;border-top:1px solid rgba(201,146,42,0.15);
   padding:60px 20px;text-align:center;
-}
-.venue-img{
-  width:100%;max-width:640px;border-radius:3px;
-  box-shadow:0 14px 48px rgba(78,15,28,0.16);
-  margin:26px auto;display:block;filter:saturate(1.1);
 }
 .venue-details{
   display:flex;flex-wrap:wrap;justify-content:center;
@@ -332,45 +338,6 @@ label.field-label{
   border-top:3px solid var(--maroon);
 }
 .photo-section .inner{max-width:700px;margin:0 auto;padding:0 16px}
-.masonry{columns:2;column-gap:10px;margin-top:28px}
-@media(min-width:560px){.masonry{columns:3}}
-.photo-card{
-  break-inside:avoid;margin-bottom:10px;
-  border-radius:3px;overflow:hidden;position:relative;cursor:pointer;
-  box-shadow:0 4px 14px rgba(78,15,28,0.14);
-}
-.photo-card img{width:100%;display:block;transition:transform 0.6s cubic-bezier(.23,1,.32,1);filter:saturate(1.08)}
-.photo-card:hover img{transform:scale(1.08)}
-.photo-card .overlay{
-  position:absolute;inset:0;
-  background:linear-gradient(to top,rgba(78,15,28,0.78) 0%,transparent 55%);
-  opacity:0;transition:opacity 0.35s;
-  display:flex;align-items:flex-end;padding:14px 12px;
-}
-.photo-card:hover .overlay{opacity:1}
-.photo-card .overlay span{
-  color:#fff;font-size:8.5px;letter-spacing:0.25em;
-  text-transform:uppercase;
-}
-.photo-featured{
-  border-radius:3px;overflow:hidden;margin-bottom:10px;position:relative;
-  box-shadow:0 10px 36px rgba(78,15,28,0.2);
-}
-.photo-featured img{width:100%;display:block;filter:saturate(1.1)}
-.photo-featured .badge{
-  position:absolute;bottom:16px;right:16px;
-  background:rgba(78,15,28,0.85);backdrop-filter:blur(8px);
-  color:var(--gold-l);font-size:8px;letter-spacing:0.3em;
-  text-transform:uppercase;padding:6px 14px;
-  border:1px solid rgba(201,146,42,0.4);
-}
-.tag{
-  display:inline-block;
-  background:rgba(123,28,46,0.07);color:var(--maroon);
-  font-size:8px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;
-  padding:5px 12px;border-radius:20px;margin:3px;
-  border:1px solid rgba(123,28,46,0.14);
-}
 
 /* FOOTER */
 footer{background:var(--maroon-d);padding:38px 20px;text-align:center}
@@ -390,6 +357,14 @@ footer p{font-size:8px;letter-spacing:0.45em;text-transform:uppercase;color:rgba
   box-shadow:0 8px 30px rgba(78,15,28,0.45);
 }
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+#dashboardBtn:hover{
+  background:linear-gradient(135deg,var(--gold) 0%,var(--saffron) 100%);
+  color:var(--maroon-d);
+  box-shadow:0 12px 32px rgba(201,146,42,0.35);
+  transform:translateY(-2px);
+  border-color:transparent;
+}
 
 /* FADE-UP */
 .fade-up{opacity:0;transform:translateY(28px);transition:opacity 0.75s ease,transform 0.75s ease}
@@ -420,8 +395,6 @@ footer p{font-size:8px;letter-spacing:0.45em;text-transform:uppercase;color:rgba
 }
 .event-check-item input:checked + .ev-box .ev-name{color:var(--ev-color)}
 .ev-date{font-size:0.7rem;color:#aaa;letter-spacing:0.04em;margin-top:2px}
-/* .ev-dress replaced by .ev-dress-wrap */
-/* tick indicator */
 .ev-box::after{
   content:'';width:18px;height:18px;flex-shrink:0;
   border-radius:4px;border:1.5px solid #ddd;
@@ -448,7 +421,6 @@ footer p{font-size:8px;letter-spacing:0.45em;text-transform:uppercase;color:rgba
   <div class="hero-img"></div>
   <div class="hero-frame"></div>
   <div class="hero-frame-inner"></div>
-
   <div class="hero-content">
     <span class="hero-diya">🪔</span>
     <p class="hero-pre">Together with their families joyfully invite you to celebrate</p>
@@ -464,10 +436,9 @@ footer p{font-size:8px;letter-spacing:0.45em;text-transform:uppercase;color:rgba
       <div class="dot"></div>
       <div class="line"></div>
     </div>
-    <p class="hero-date">25th December, 2026</p>
+    <p class="hero-date">25th April, 2026</p>
     <p class="hero-loc">Udaipur, Rajasthan &nbsp;·&nbsp; India</p>
   </div>
-
   <div class="scroll-hint">
     <span>Scroll</span>
     <div class="arrow"></div>
@@ -483,31 +454,31 @@ footer p{font-size:8px;letter-spacing:0.45em;text-transform:uppercase;color:rgba
     <div class="event-item">
       <span class="event-icon">🌸</span>
       <div class="event-name">Mehndi</div>
-      <div class="event-date">23 December</div>
+      <div class="event-date">23 April</div>
       <div class="event-time">4:00 PM onwards</div>
     </div>
     <div class="event-item">
       <span class="event-icon">🥁</span>
       <div class="event-name">Sangeet</div>
-      <div class="event-date">23 December</div>
+      <div class="event-date">23 April</div>
       <div class="event-time">7:00 PM onwards</div>
     </div>
     <div class="event-item">
       <span class="event-icon">🌼</span>
       <div class="event-name">Haldi</div>
-      <div class="event-date">24 December</div>
+      <div class="event-date">24 April</div>
       <div class="event-time">10:00 AM</div>
     </div>
     <div class="event-item">
       <span class="event-icon">🐴</span>
       <div class="event-name">Baraat</div>
-      <div class="event-date">25 December</div>
+      <div class="event-date">25 April</div>
       <div class="event-time">5:00 PM</div>
     </div>
     <div class="event-item" style="border-right:none">
       <span class="event-icon">💍</span>
       <div class="event-name">Vivah</div>
-      <div class="event-date">25 December</div>
+      <div class="event-date">25 April</div>
       <div class="event-time">7:30 PM — Pheras</div>
     </div>
   </div>
@@ -527,7 +498,7 @@ footer p{font-size:8px;letter-spacing:0.45em;text-transform:uppercase;color:rgba
       <div class="diamond small-d"></div>
       <div class="line rev"></div>
     </div>
-    <p>Please respond by 1st December, 2026</p>
+    <p>Please respond by 1st March, 2026</p>
   </div>
 
   <div class="rsvp-card fade-up">
@@ -538,152 +509,80 @@ footer p{font-size:8px;letter-spacing:0.45em;text-transform:uppercase;color:rgba
     </div>
     <div class="rsvp-card-body">
       <form id="rsvpForm">
+
         <div class="form-field">
           <label class="field-label">Full Name</label>
-          <input type="text" class="form-input" placeholder="Your Full Name" required/>
+          <input id="f_name" type="text" class="form-input" placeholder="Your Full Name" required maxlength="60" autocomplete="name"/>
+          <span class="field-error" id="err_name"></span>
         </div>
+
         <div class="form-row">
           <div class="form-field">
             <label class="field-label">Phone / WhatsApp</label>
-            <input type="tel" class="form-input" placeholder="+91 XXXXX XXXXX"/>
+            <input id="f_phone" type="tel" class="form-input" placeholder="10-digit mobile number" maxlength="10" autocomplete="tel"/>
+            <span class="field-error" id="err_phone"></span>
           </div>
           <div class="form-field">
             <label class="field-label">Attendance</label>
-            <select class="form-input" id="attendanceSelect">
+            <select id="attendanceSelect" class="form-input">
               <option value="" disabled selected>— Please Select —</option>
               <option value="yes">Accepts with Pleasure 🙏</option>
               <option value="no">Declines with Regret</option>
             </select>
+            <span class="field-error" id="err_attendance"></span>
           </div>
         </div>
 
         <!-- Shown only when attending = yes -->
-        <div id="attendingDetails" style="overflow:hidden; transition: max-height 0.6s ease, opacity 0.4s ease; max-height: 0; opacity: 0; pointer-events: none;">
+        <div id="attendingDetails" style="overflow:hidden;transition:max-height 0.6s ease,opacity 0.4s ease;max-height:0;opacity:0;pointer-events:none;">
           <div class="form-row">
             <div class="form-field">
               <label class="field-label">No. of Adults</label>
-              <select class="form-input">
-                <option>1</option><option>2</option><option>3</option><option>4 (Max)</option>
+              <select id="f_adults" class="form-input">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4 (Max)</option>
               </select>
             </div>
             <div class="form-field">
-              <label class="field-label">Children</label>
-              <select class="form-input">
-                <option value="0">None</option>
-                <option value="1">1 Child</option>
-                <option value="2">2 Children</option>
-              </select>
+              <label class="field-label">Children (Max 10)</label>
+              <input id="f_children" type="number" class="form-input" placeholder="0" min="0" max="10" value="0" style="appearance:textfield;-moz-appearance:textfield;"/>
+              <span class="field-error" id="err_children"></span>
             </div>
           </div>
+
           <div class="form-field">
             <label class="field-label">Meal Preference</label>
-            <select class="form-input">
+            <select id="f_meal" class="form-input">
               <option value="veg">🥦 Vegetarian</option>
               <option value="nonveg">🍗 Non-Vegetarian</option>
               <option value="jain">🌿 Jain</option>
             </select>
           </div>
+
           <div class="form-field">
             <label class="field-label">Events Attending</label>
             <div class="event-checks">
-              <!-- Mehndi: playful pastels -->
               <label class="event-check-item" style="--ev-color:#6dab7a;--ev-light:#eef8f0;">
                 <input type="checkbox" name="events" value="mehndi"/>
-                <span class="ev-box">
-                  <span class="ev-icon">🌸</span>
-                  <span class="ev-info"><span class="ev-name">Mehndi</span><span class="ev-date">23 Dec · 4 PM</span></span>
-                  <span class="ev-dress-wrap">
-                    <span class="ev-dress-label">Wear</span>
-                    <span class="ev-chips">
-                      <span class="ev-chip" style="background:#b8f0c8;color:#2e7d46;border-color:#6dab7a">Mint Green</span>
-                      <span class="ev-chip" style="background:#fff3b0;color:#8a6800;border-color:#d4a800">Lemon Yellow</span>
-                      <span class="ev-chip" style="background:#fde8f5;color:#b04080;border-color:#e07ab8">Blush Pink</span>
-                      <span class="ev-chip" style="background:#e0f4e8;color:#3a7a50;border-color:#7abf8e">Sage</span>
-                      <span class="ev-chip" style="background:#fffbe6;color:#8a7000;border-color:#c9b800">Pastel Gold</span>
-                    </span>
-                    <span class="ev-avoid">Avoid: Dark &amp; heavy colours</span>
-                  </span>
-                </span>
+                <span class="ev-box"><span class="ev-icon">🌸</span><span class="ev-info"><span class="ev-name">Mehndi</span><span class="ev-date">23 Apr · 4 PM</span></span></span>
               </label>
-
-              <!-- Sangeet: bold &amp; jewel-toned -->
               <label class="event-check-item" style="--ev-color:#5b3fa0;--ev-light:#f0ecfb;">
                 <input type="checkbox" name="events" value="sangeet"/>
-                <span class="ev-box">
-                  <span class="ev-icon">🥁</span>
-                  <span class="ev-info"><span class="ev-name">Sangeet</span><span class="ev-date">23 Dec · 7 PM</span></span>
-                  <span class="ev-dress-wrap">
-                    <span class="ev-dress-label">Wear</span>
-                    <span class="ev-chips">
-                      <span class="ev-chip" style="background:#ddd4f8;color:#3d1d99;border-color:#7b5ce0">Lavender</span>
-                      <span class="ev-chip" style="background:#c8e6fa;color:#1a5a8a;border-color:#3a9ad4">Sky Blue</span>
-                      <span class="ev-chip" style="background:#e8d5f8;color:#6a1fa0;border-color:#b06ad8">Lilac</span>
-                      <span class="ev-chip" style="background:#ffd6ec;color:#992060;border-color:#e060a0">Rose Quartz</span>
-                      <span class="ev-chip" style="background:#d0f0e8;color:#1a6e52;border-color:#3ab890">Teal</span>
-                    </span>
-                    <span class="ev-avoid">Avoid: Maroon (reserved for Bride)</span>
-                  </span>
-                </span>
+                <span class="ev-box"><span class="ev-icon">🥁</span><span class="ev-info"><span class="ev-name">Sangeet</span><span class="ev-date">23 Apr · 7 PM</span></span></span>
               </label>
-
-              <!-- Haldi: sunshine & turmeric only -->
               <label class="event-check-item" style="--ev-color:#d4a800;--ev-light:#fffbe6;">
                 <input type="checkbox" name="events" value="haldi"/>
-                <span class="ev-box">
-                  <span class="ev-icon">🌼</span>
-                  <span class="ev-info"><span class="ev-name">Haldi</span><span class="ev-date">24 Dec · 10 AM</span></span>
-                  <span class="ev-dress-wrap">
-                    <span class="ev-dress-label">Wear</span>
-                    <span class="ev-chips">
-                      <span class="ev-chip" style="background:#fff3b0;color:#8a6800;border-color:#d4a800">Sunshine Yellow</span>
-                      <span class="ev-chip" style="background:#ffe4a0;color:#8a5000;border-color:#e09a00">Turmeric</span>
-                      <span class="ev-chip" style="background:#fff8dc;color:#7a6200;border-color:#c9a800">Cream</span>
-                      <span class="ev-chip" style="background:#fde8c0;color:#8a5200;border-color:#e0a040">Marigold</span>
-                    </span>
-                    <span class="ev-avoid">Note: Colours will get stained — wear old favourites!</span>
-                  </span>
-                </span>
+                <span class="ev-box"><span class="ev-icon">🌼</span><span class="ev-info"><span class="ev-name">Haldi</span><span class="ev-date">24 Apr · 10 AM</span></span></span>
               </label>
-
-              <!-- Baraat: festive &amp; vibrant -->
               <label class="event-check-item" style="--ev-color:#c45e10;--ev-light:#fff1e8;">
                 <input type="checkbox" name="events" value="baraat"/>
-                <span class="ev-box">
-                  <span class="ev-icon">🐴</span>
-                  <span class="ev-info"><span class="ev-name">Baraat</span><span class="ev-date">25 Dec · 5 PM</span></span>
-                  <span class="ev-dress-wrap">
-                    <span class="ev-dress-label">Wear</span>
-                    <span class="ev-chips">
-                      <span class="ev-chip" style="background:#ffe0c0;color:#8a3800;border-color:#e07030">Saffron</span>
-                      <span class="ev-chip" style="background:#ffd0b0;color:#7a3000;border-color:#d06020">Rust</span>
-                      <span class="ev-chip" style="background:#d4f0e0;color:#1e6040;border-color:#50a870">Bottle Green</span>
-                      <span class="ev-chip" style="background:#f8e8c0;color:#7a5000;border-color:#c09030">Gold</span>
-                      <span class="ev-chip" style="background:#fce0f0;color:#802060;border-color:#d060a0">Peach Pink</span>
-                    </span>
-                    <span class="ev-avoid">Avoid: Maroon (reserved for Bride)</span>
-                  </span>
-                </span>
+                <span class="ev-box"><span class="ev-icon">🐴</span><span class="ev-info"><span class="ev-name">Baraat</span><span class="ev-date">25 Apr · 5 PM</span></span></span>
               </label>
-
-              <!-- Vivah: elegant &amp; rich -->
               <label class="event-check-item" style="--ev-color:#2c5f3a;--ev-light:#eaf4ee;">
                 <input type="checkbox" name="events" value="vivah"/>
-                <span class="ev-box">
-                  <span class="ev-icon">💍</span>
-                  <span class="ev-info"><span class="ev-name">Vivah</span><span class="ev-date">25 Dec · 7:30 PM</span></span>
-                  <span class="ev-dress-wrap">
-                    <span class="ev-dress-label">Wear</span>
-                    <span class="ev-chips">
-                      <span class="ev-chip" style="background:#c8e8d0;color:#1e5530;border-color:#4a9960">Royal Green</span>
-                      <span class="ev-chip" style="background:#f8e8c0;color:#7a5000;border-color:#c09030">Gold</span>
-                      <span class="ev-chip" style="background:#d8c8f0;color:#4a2880;border-color:#8060c0">Deep Purple</span>
-                      <span class="ev-chip" style="background:#c0d8f8;color:#1a3a70;border-color:#4070c0">Navy</span>
-                      <span class="ev-chip" style="background:#f0e8d8;color:#6a4820;border-color:#b08040">Ivory</span>
-                      <span class="ev-chip" style="background:#ffd0e0;color:#802040;border-color:#e06080">Blush</span>
-                    </span>
-                    <span class="ev-avoid">🌹 Maroon is reserved for the Bride only</span>
-                  </span>
-                </span>
+                <span class="ev-box"><span class="ev-icon">💍</span><span class="ev-info"><span class="ev-name">Vivah</span><span class="ev-date">25 Apr · 7:30 PM</span></span></span>
               </label>
             </div>
           </div>
@@ -691,9 +590,10 @@ footer p{font-size:8px;letter-spacing:0.45em;text-transform:uppercase;color:rgba
 
         <div class="form-field">
           <label class="field-label">Blessings for the Couple (optional)</label>
-          <input type="text" class="form-input" placeholder="A warm note or shaayri…"/>
+          <input id="f_blessings" type="text" class="form-input" placeholder="A warm note or shaayri…" maxlength="200"/>
         </div>
-        <button type="submit" class="btn-rsvp">🙏 &nbsp; Confirm RSVP &nbsp;·&nbsp; शुभ आशीर्वाद</button>
+
+        <button type="submit" class="btn-rsvp" id="submitBtn">🙏 &nbsp; Confirm RSVP &nbsp;·&nbsp; शुभ आशीर्वाद</button>
       </form>
     </div>
   </div>
@@ -703,7 +603,6 @@ footer p{font-size:8px;letter-spacing:0.45em;text-transform:uppercase;color:rgba
 <div class="dresscode">
   <h3>Dress Code</h3>
   <p class="sub">Embrace the colours of celebration — wear your finest ethnic wear</p>
-  <!-- Per-event dress code rows -->
   <div class="dc-events">
 
     <div class="dc-event-row">
@@ -716,6 +615,7 @@ footer p{font-size:8px;letter-spacing:0.45em;text-transform:uppercase;color:rgba
         <div class="dc-chip" style="background:#fffbe6;color:#8a7000;border-color:#c9b800">Pastel Gold</div>
         <div class="dc-chip" style="background:#fce4ff;color:#7a1a9a;border-color:#c070e0">Lilac</div>
       </div>
+      <div class="dc-avoid">Avoid dark, heavy colours — keep it light &amp; bright</div>
     </div>
 
     <div class="dc-event-row">
@@ -739,6 +639,7 @@ footer p{font-size:8px;letter-spacing:0.45em;text-transform:uppercase;color:rgba
         <div class="dc-chip" style="background:#fff8dc;color:#7a6200;border-color:#c9a800">Cream</div>
         <div class="dc-chip" style="background:#e8ffd8;color:#3a7020;border-color:#80c040">Lime</div>
       </div>
+      <div class="dc-avoid">⚠️ Colours <strong>will</strong> stain — wear something you don't mind!</div>
     </div>
 
     <div class="dc-event-row">
@@ -748,8 +649,9 @@ footer p{font-size:8px;letter-spacing:0.45em;text-transform:uppercase;color:rgba
         <div class="dc-chip" style="background:#ffd0b0;color:#7a3000;border-color:#d06020">Rust</div>
         <div class="dc-chip" style="background:#d4f0e0;color:#1e6040;border-color:#50a870">Bottle Green</div>
         <div class="dc-chip" style="background:#f8e8c0;color:#7a5000;border-color:#c09030">Gold</div>
-        <div class="dc-chip" style="background:#fce0f0;color:#802060;border-color:#d060a0">Peach Pink</div>
-        <div class="dc-chip" style="background:#dce8ff;color:#2a3a80;border-color:#6070c0">Periwinkle</div>
+        <div class="dc-chip" style="background:#ead0f8;color:#6a2090;border-color:#b060d8">Soft Violet</div>
+        <div class="dc-chip" style="background:#ffecd8;color:#8a4800;border-color:#d08040">Peach</div>
+        <div class="dc-chip" style="background:#d8f0e4;color:#1a5e38;border-color:#4aaa70">Mint</div>
       </div>
     </div>
 
@@ -760,13 +662,14 @@ footer p{font-size:8px;letter-spacing:0.45em;text-transform:uppercase;color:rgba
         <div class="dc-chip" style="background:#f8e8c0;color:#7a5000;border-color:#c09030">Gold</div>
         <div class="dc-chip" style="background:#d8c8f0;color:#4a2880;border-color:#8060c0">Deep Purple</div>
         <div class="dc-chip" style="background:#c0d8f8;color:#1a3a70;border-color:#4070c0">Navy</div>
-        <div class="dc-chip" style="background:#ffd0e0;color:#802040;border-color:#e06080">Blush</div>
         <div class="dc-chip" style="background:#f0e8d8;color:#6a4820;border-color:#b08040">Ivory</div>
+        <div class="dc-chip" style="background:#e8d8f8;color:#4a2070;border-color:#9060c0">Mauve</div>
+        <div class="dc-chip" style="background:#ffd8e8;color:#802048;border-color:#e06080">Dusty Rose</div>
       </div>
+      <div class="dc-avoid">🌹 <strong>Maroon</strong> is reserved for the Bride only — please respect her colour</div>
     </div>
 
   </div>
-
   <div class="avoid-note" style="margin-top:28px">
     <span>🌹</span>
     <p>Maroon is reserved for the Bride &nbsp;·&nbsp; Please avoid white, black &amp; grey</p>
@@ -786,45 +689,34 @@ footer p{font-size:8px;letter-spacing:0.45em;text-transform:uppercase;color:rgba
           <linearGradient id="stoneG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f7edcc"/><stop offset="100%" stop-color="#dfc98a"/></linearGradient>
         </defs>
         <rect width="700" height="260" fill="url(#skyG)"/>
-        <!-- stars -->
         <g fill="#e8b84b" opacity="0.55"><circle cx="55" cy="28" r="1.2"/><circle cx="130" cy="16" r="1"/><circle cx="195" cy="38" r="1.3"/><circle cx="290" cy="12" r="1"/><circle cx="410" cy="25" r="1.2"/><circle cx="520" cy="10" r="1"/><circle cx="615" cy="32" r="1.3"/><circle cx="672" cy="18" r="1"/><circle cx="85" cy="52" r="0.8"/><circle cx="455" cy="48" r="0.9"/><circle cx="575" cy="42" r="1"/></g>
-        <!-- crescent moon -->
         <circle cx="598" cy="38" r="17" fill="#f5e6b0" opacity="0.88"/>
         <circle cx="608" cy="32" r="13" fill="#2a0810"/>
-        <!-- water -->
         <rect x="0" y="212" width="700" height="48" fill="#1e0509" opacity="0.7"/>
         <rect x="0" y="213" width="700" height="1.5" fill="#c9922a" opacity="0.25"/>
-        <!-- base platform -->
         <rect x="45" y="196" width="610" height="18" fill="url(#stoneG)" rx="1"/>
-        <!-- left tower -->
         <rect x="65" y="112" width="58" height="88" fill="url(#stoneG)"/>
         <polygon points="65,112 94,76 123,112" fill="#c9922a" opacity="0.85"/>
         <circle cx="94" cy="73" r="5" fill="#e8b84b"/>
         <rect x="80" y="148" width="11" height="18" fill="#7b1c2e" rx="2.5"/>
         <rect x="97" y="148" width="11" height="18" fill="#7b1c2e" rx="2.5"/>
-        <!-- right tower -->
         <rect x="577" y="112" width="58" height="88" fill="url(#stoneG)"/>
         <polygon points="577,112 606,76 635,112" fill="#c9922a" opacity="0.85"/>
         <circle cx="606" cy="73" r="5" fill="#e8b84b"/>
         <rect x="588" y="148" width="11" height="18" fill="#7b1c2e" rx="2.5"/>
         <rect x="605" y="148" width="11" height="18" fill="#7b1c2e" rx="2.5"/>
-        <!-- mid towers -->
         <rect x="138" y="138" width="38" height="66" fill="url(#stoneG)"/>
         <polygon points="138,138 157,112 176,138" fill="#c9922a" opacity="0.72"/>
         <circle cx="157" cy="110" r="3.5" fill="#e8b84b"/>
         <rect x="524" y="138" width="38" height="66" fill="url(#stoneG)"/>
         <polygon points="524,138 543,112 562,138" fill="#c9922a" opacity="0.72"/>
         <circle cx="543" cy="110" r="3.5" fill="#e8b84b"/>
-        <!-- palace body -->
         <rect x="185" y="92" width="330" height="112" fill="url(#stoneG)"/>
-        <!-- main spire -->
         <rect x="328" y="52" width="44" height="42" fill="#f0e0a0"/>
         <polygon points="310,55 350,18 390,55" fill="#dfc98a"/>
         <circle cx="350" cy="15" r="6" fill="#e8b84b"/>
-        <!-- dome -->
         <ellipse cx="350" cy="94" rx="52" ry="20" fill="#f0e0a0"/>
         <ellipse cx="350" cy="94" rx="52" ry="20" fill="none" stroke="#c9922a" stroke-width="1.2"/>
-        <!-- side chatris -->
         <ellipse cx="225" cy="92" rx="22" ry="9" fill="#dfc98a"/>
         <rect x="203" y="84" width="44" height="9" fill="#dfc98a"/>
         <polygon points="203,84 225,64 247,84" fill="#cdb870"/>
@@ -833,25 +725,19 @@ footer p{font-size:8px;letter-spacing:0.45em;text-transform:uppercase;color:rgba
         <rect x="453" y="84" width="44" height="9" fill="#dfc98a"/>
         <polygon points="453,84 475,64 497,84" fill="#cdb870"/>
         <circle cx="475" cy="62" r="3.5" fill="#e8b84b"/>
-        <!-- main arch gate -->
         <rect x="308" y="134" width="84" height="74" fill="#4e0f1c"/>
         <path d="M308,158 Q350,122 392,158" fill="#4e0f1c" stroke="#c9922a" stroke-width="1.5"/>
         <path d="M312,160 Q350,126 388,160" fill="none" stroke="#e8b84b" stroke-width="0.7" opacity="0.55"/>
-        <!-- side windows -->
         <g fill="#4e0f1c"><path d="M200,122 Q210,112 220,122 L220,142 L200,142Z"/><path d="M238,122 Q248,112 258,122 L258,142 L238,142Z"/><path d="M442,122 Q452,112 462,122 L462,142 L442,142Z"/><path d="M480,122 Q490,112 500,122 L500,142 L480,142Z"/></g>
-        <!-- jali lines -->
         <g fill="none" stroke="#c9922a" stroke-width="0.5" opacity="0.25"><line x1="185" y1="102" x2="515" y2="102"/><line x1="185" y1="118" x2="515" y2="118"/></g>
-        <!-- water reflections -->
         <g opacity="0.18"><rect x="308" y="218" width="84" height="2.5" fill="#f0e0a0" rx="1"/><rect x="325" y="224" width="50" height="2" fill="#f0e0a0" rx="1"/><rect x="70" y="220" width="45" height="2" fill="#f0e0a0" rx="1"/><rect x="582" y="220" width="45" height="2" fill="#f0e0a0" rx="1"/></g>
-        <!-- diyas -->
         <g><circle cx="155" cy="206" r="5" fill="#e07b2a" opacity="0.9"/><circle cx="198" cy="208" r="4" fill="#c9922a" opacity="0.9"/><circle cx="350" cy="205" r="6" fill="#e8b84b"/><circle cx="502" cy="206" r="5" fill="#e07b2a" opacity="0.9"/><circle cx="545" cy="208" r="4" fill="#c9922a" opacity="0.9"/></g>
-        <!-- label -->
         <text x="350" y="250" text-anchor="middle" font-family="'EB Garamond',Georgia,serif" font-size="10.5" fill="#e8b84b" opacity="0.65" letter-spacing="4">FATEH PRAKASH PALACE  ·  UDAIPUR</text>
       </svg>
     </div>
     <div class="venue-details">
       <div class="vd-item"><span class="icon">📍</span><span class="lbl">Address</span><span class="val">City Palace, Udaipur</span></div>
-      <div class="vd-item"><span class="icon">📅</span><span class="lbl">Date</span><span class="val">25 Dec, 2026</span></div>
+      <div class="vd-item"><span class="icon">📅</span><span class="lbl">Date</span><span class="val">25 Apr, 2026</span></div>
       <div class="vd-item"><span class="icon">🕖</span><span class="lbl">Ceremony</span><span class="val">7:30 PM Pheras</span></div>
       <div class="vd-item"><span class="icon">🚌</span><span class="lbl">Shuttle</span><span class="val">From Hotel Lobby</span></div>
     </div>
@@ -878,11 +764,9 @@ footer p{font-size:8px;letter-spacing:0.45em;text-transform:uppercase;color:rgba
       <p>Outfit &amp; décor inspiration for our celebration</p>
     </div>
 
-    <!-- Pinterest placeholder -->
     <a href="https://www.pinterest.com/wedmegood/indian-wedding-decor/" target="_blank" rel="noopener"
        style="display:block;max-width:560px;margin:0 auto 24px;text-decoration:none;">
       <div style="background:var(--maroon-d);border-radius:6px;overflow:hidden;border:1px solid rgba(201,146,42,0.25);box-shadow:0 12px 40px rgba(78,15,28,0.18);position:relative;">
-        <!-- Decorative SVG placeholder -->
         <svg viewBox="0 0 560 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
           <defs>
             <radialGradient id="plBg" cx="50%" cy="50%" r="75%">
@@ -891,38 +775,32 @@ footer p{font-size:8px;letter-spacing:0.45em;text-transform:uppercase;color:rgba
             </radialGradient>
           </defs>
           <rect width="560" height="340" fill="url(#plBg)"/>
-          <!-- subtle mandala rings -->
           <g fill="none" stroke="#c9922a" stroke-width="0.7">
             <circle cx="280" cy="158" r="120" stroke-opacity="0.13"/>
             <circle cx="280" cy="158" r="92"  stroke-opacity="0.1"/>
             <circle cx="280" cy="158" r="64"  stroke-opacity="0.13"/>
             <circle cx="280" cy="158" r="38"  stroke-opacity="0.16"/>
           </g>
-          <!-- petals -->
           <g fill="#c9922a" opacity="0.11">
-            <ellipse cx="280" cy="98"  rx="9" ry="26" transform="rotate(0,280,158)"/>
-            <ellipse cx="280" cy="98"  rx="9" ry="26" transform="rotate(45,280,158)"/>
-            <ellipse cx="280" cy="98"  rx="9" ry="26" transform="rotate(90,280,158)"/>
-            <ellipse cx="280" cy="98"  rx="9" ry="26" transform="rotate(135,280,158)"/>
-            <ellipse cx="280" cy="98"  rx="9" ry="26" transform="rotate(180,280,158)"/>
-            <ellipse cx="280" cy="98"  rx="9" ry="26" transform="rotate(225,280,158)"/>
-            <ellipse cx="280" cy="98"  rx="9" ry="26" transform="rotate(270,280,158)"/>
-            <ellipse cx="280" cy="98"  rx="9" ry="26" transform="rotate(315,280,158)"/>
+            <ellipse cx="280" cy="98" rx="9" ry="26" transform="rotate(0,280,158)"/>
+            <ellipse cx="280" cy="98" rx="9" ry="26" transform="rotate(45,280,158)"/>
+            <ellipse cx="280" cy="98" rx="9" ry="26" transform="rotate(90,280,158)"/>
+            <ellipse cx="280" cy="98" rx="9" ry="26" transform="rotate(135,280,158)"/>
+            <ellipse cx="280" cy="98" rx="9" ry="26" transform="rotate(180,280,158)"/>
+            <ellipse cx="280" cy="98" rx="9" ry="26" transform="rotate(225,280,158)"/>
+            <ellipse cx="280" cy="98" rx="9" ry="26" transform="rotate(270,280,158)"/>
+            <ellipse cx="280" cy="98" rx="9" ry="26" transform="rotate(315,280,158)"/>
           </g>
-          <!-- centre diya -->
           <ellipse cx="280" cy="164" rx="20" ry="8" fill="#c9922a" opacity="0.55"/>
           <path d="M280,150 Q286,138 280,124 Q274,138 280,150Z" fill="#e8b84b" opacity="0.9"/>
-          <!-- corner ticks -->
           <g stroke="#c9922a" stroke-opacity="0.35" stroke-width="1.5" fill="none">
             <path d="M20,20 L20,36 M20,20 L36,20"/>
             <path d="M540,20 L540,36 M540,20 L524,20"/>
             <path d="M20,320 L20,304 M20,320 L36,320"/>
             <path d="M540,320 L540,304 M540,320 L524,320"/>
           </g>
-          <!-- Pinterest icon area -->
           <circle cx="280" cy="260" r="22" fill="#e60023" opacity="0.9"/>
           <text x="280" y="267" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="bold" fill="white">P</text>
-          <!-- label -->
           <text x="280" y="312" text-anchor="middle" font-family="'EB Garamond',Georgia,serif" font-size="11" fill="#e8b84b" opacity="0.6" letter-spacing="3">CLICK TO VIEW STYLE BOARD ON PINTEREST</text>
         </svg>
       </div>
@@ -933,6 +811,24 @@ footer p{font-size:8px;letter-spacing:0.45em;text-transform:uppercase;color:rgba
       Open Full Board on Pinterest ↗
     </a>
   </div>
+</div>
+
+<!-- PLANNER DASHBOARD BUTTON -->
+<div style="background:var(--cream);padding:48px 20px 56px;text-align:center;border-top:1px solid rgba(201,146,42,0.12);">
+  <p style="font-size:9px;letter-spacing:0.45em;text-transform:uppercase;color:#bbb;margin-bottom:18px;font-family:'EB Garamond',serif;">For the Wedding Planner</p>
+  <a href="dashboard.html" id="dashboardBtn"
+     style="display:inline-flex;align-items:center;gap:12px;
+            background:var(--maroon-d);color:var(--gold-l);
+            text-decoration:none;padding:16px 32px;border-radius:4px;
+            font-family:'EB Garamond',serif;font-size:0.8rem;font-weight:700;
+            letter-spacing:0.35em;text-transform:uppercase;
+            border:1px solid rgba(201,146,42,0.3);
+            box-shadow:0 8px 28px rgba(78,15,28,0.2);
+            transition:all 0.3s;">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    View RSVP Dashboard
+  </a>
+  <p style="font-size:0.68rem;color:#ccc;margin-top:12px;font-style:italic;font-family:'EB Garamond',serif;">Track attendance, headcounts &amp; guest responses</p>
 </div>
 
 <!-- FOOTER -->
@@ -950,37 +846,176 @@ footer p{font-size:8px;letter-spacing:0.45em;text-transform:uppercase;color:rgba
 <!-- Toast -->
 <div class="toast" id="toast">🙏 &nbsp; RSVP Confirmed — Dhanyavaad!</div>
 
-<script>
-// ── Attendance toggle ──────────────────────────────────
-const attendanceSelect = document.getElementById('attendanceSelect');
-const attendingDetails = document.getElementById('attendingDetails');
+<!-- ═══════════════════════════════════════════
+     FIREBASE — all logic in one module script
+════════════════════════════════════════════ -->
+<script type="module">
+  import { initializeApp }                        from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, Timestamp }
+                                                   from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
 
-function toggleDetails() {
-  const attending = attendanceSelect.value === 'yes';
-  attendingDetails.style.maxHeight    = attending ? '900px' : '0';
-  attendingDetails.style.opacity      = attending ? '1'     : '0';
-  attendingDetails.style.pointerEvents = attending ? 'auto' : 'none';
-}
-attendanceSelect.addEventListener('change', toggleDetails);
-toggleDetails(); // blank on load → hidden
+  /* ── Config ── */
+  const firebaseConfig = {
+    apiKey:            "AIzaSyAD2QoDGAm5XYUvoXT4WxyCK20EdIF6kUE",
+    authDomain:        "weddinginvite-3f30f.firebaseapp.com",
+    projectId:         "weddinginvite-3f30f",
+    storageBucket:     "weddinginvite-3f30f.firebasestorage.app",
+    messagingSenderId: "525858481157",
+    appId:             "1:525858481157:web:ff81596153c7739658e86c",
+    measurementId:     "G-54YVXEGWBH"
+  };
 
-// ── Form submit ────────────────────────────────────────
-document.getElementById('rsvpForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-  const t = document.getElementById('toast');
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 4000);
-  this.reset();
-  // reset select back to blank placeholder → collapse details
-  attendanceSelect.value = '';
+  const app = initializeApp(firebaseConfig);
+  const db  = getFirestore(app);
+
+  /* ── Attendance toggle ── */
+  const attendanceSelect = document.getElementById('attendanceSelect');
+  const attendingDetails = document.getElementById('attendingDetails');
+
+  function toggleDetails() {
+    const yes = attendanceSelect.value === 'yes';
+    attendingDetails.style.maxHeight     = yes ? '900px' : '0';
+    attendingDetails.style.opacity       = yes ? '1'     : '0';
+    attendingDetails.style.pointerEvents = yes ? 'auto'  : 'none';
+  }
+  attendanceSelect.addEventListener('change', toggleDetails);
   toggleDetails();
-});
 
-// ── Scroll animations ──────────────────────────────────
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.12 });
-document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+  /* ── Validation helpers ── */
+  function setError(fieldId, errId, msg) {
+    const field = document.getElementById(fieldId);
+    const err   = document.getElementById(errId);
+    if (field) field.classList.toggle('invalid', !!msg);
+    if (err)   err.textContent = msg || '';
+  }
+  function clearErrors() {
+    ['f_name','f_phone','f_children'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('invalid');
+    });
+    ['err_name','err_phone','err_attendance','err_children'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = '';
+    });
+  }
+
+  /* Live: name — block numbers & symbols as user types */
+  document.getElementById('f_name').addEventListener('input', function() {
+    this.value = this.value.replace(/[^a-zA-Zऀ-ॿ\s'.,-]/g, '');
+  });
+
+  /* Live: phone — only digits */
+  document.getElementById('f_phone').addEventListener('input', function() {
+    this.value = this.value.replace(/\D/g, '').slice(0, 10);
+  });
+
+  /* Live: children — clamp 0-10 */
+  document.getElementById('f_children').addEventListener('input', function() {
+    let v = parseInt(this.value);
+    if (isNaN(v) || v < 0) this.value = 0;
+    if (v > 10) this.value = 10;
+  });
+
+  /* ── Form submit ── */
+  document.getElementById('rsvpForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    clearErrors();
+
+    const name       = document.getElementById('f_name').value.trim();
+    const phone      = document.getElementById('f_phone').value.trim();
+    const attendance = attendanceSelect.value;
+    const blessings  = document.getElementById('f_blessings').value.trim();
+
+    /* ── Validate ── */
+    let hasError = false;
+
+    if (!name) {
+      setError('f_name', 'err_name', 'Please enter your full name.'); hasError = true;
+    } else if (!/^[a-zA-Zऀ-ॿ\s'.,-]+$/.test(name)) {
+      setError('f_name', 'err_name', 'Name can only contain letters and spaces.'); hasError = true;
+    }
+
+    if (!phone) {
+      setError('f_phone', 'err_phone', 'Please enter your phone number.'); hasError = true;
+    } else if (!/^\d{10}$/.test(phone)) {
+      setError('f_phone', 'err_phone', 'Enter a valid 10-digit mobile number.'); hasError = true;
+    }
+
+    if (!attendance) {
+      setError(null, 'err_attendance', 'Please select your attendance.'); hasError = true;
+    }
+
+    if (attendance === 'yes') {
+      const children = parseInt(document.getElementById('f_children').value);
+      if (isNaN(children) || children < 0 || children > 10) {
+        setError('f_children', 'err_children', 'Children count must be between 0 and 10.'); hasError = true;
+      }
+    }
+
+    if (hasError) return;
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled    = true;
+    btn.textContent = '⏳  Saving…';
+
+    /* ── Build document conditionally ── */
+    const docData = { name, phone, attendance, blessings, time: Timestamp.now() };
+
+    if (attendance === 'yes') {
+      const checkedEvents = [...document.querySelectorAll('input[name="events"]:checked')]
+                              .map(cb => cb.value);
+      docData.adults   = parseInt(document.getElementById('f_adults').value)   || 1;
+      docData.children = parseInt(document.getElementById('f_children').value) || 0;
+      docData.meal     = document.getElementById('f_meal').value;
+      docData.events   = checkedEvents.length ? checkedEvents.join(', ') : 'none';
+    }
+
+    try {
+      await addDoc(collection(db, 'rsvps'), docData);
+
+      /* ── Fast2SMS — send confirmation SMS ── */
+
+      const smsMessage = attendance === 'yes'
+        ? `Dear ${name}, we are overjoyed you're joining us for our Shubh Vivah! See you at Fateh Prakash Palace, Udaipur on 25th April. With love, Bride & Groom`
+        : `Dear ${name}, we completely understand and will truly miss you. Your blessings mean everything to us. With love, Bride & Groom`;
+
+      /* Strip to last 10 digits */
+      const cleanPhone = phone.replace(/\D/g, '').slice(-10);
+
+      try {
+        const smsRes = await fetch('/.netlify/functions/sendSms', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, phone, attendance }) }); const smsData = await smsRes.json(); console.log('SMS response:', JSON.stringify(smsData));
+      } catch (smsErr) {
+        /* SMS failure should not block the RSVP confirmation */
+        console.warn('SMS not sent:', smsErr.message);
+      }
+
+      /* ── Show toast & reset form ── */
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 4000);
+
+      this.reset();
+      attendanceSelect.value = '';
+      toggleDetails();
+
+      // Uncomment to redirect after submit:
+      // window.location.href = "thankyou.html";
+
+    } catch (err) {
+      console.error('Firestore error:', err);
+      alert('Something went wrong. Please try again.');
+    } finally {
+      btn.disabled   = false;
+      btn.innerHTML  = '🙏 &nbsp; Confirm RSVP &nbsp;·&nbsp; शुभ आशीर्वाद';
+    }
+  });
+
+  /* ── Scroll fade-up ── */
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
 </script>
+
 </body>
 </html>
